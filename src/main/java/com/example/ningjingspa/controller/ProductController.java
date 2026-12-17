@@ -98,34 +98,13 @@ public class ProductController {
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("file") MultipartFile file) {
         try {
-            // 检查文件类型
-            String contentType = file.getContentType();
-            if (contentType == null || !contentType.startsWith("image/")) {
-                return ResponseEntity.badRequest().body(Map.of("error", "只允许上传图片文件"));
-            }
-
-            // 生成唯一文件名：使用原始文件名（可加上时间戳防重名）
-            String originalFilename = file.getOriginalFilename();
-            String extension = "";
-            if (originalFilename != null && originalFilename.contains(".")) {
-                extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-            }
-            String newFileName = originalFilename;  // 直接使用原始文件名
-
-            // 存储到 public/assets 目录
-            Path uploadPath = Paths.get(localUploadDir);
-            if (!Files.exists(uploadPath)) {
-                Files.createDirectories(uploadPath);
-            }
-            Path filePath = uploadPath.resolve(newFileName);
-            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-
-            // 返回纯文件名
-            return ResponseEntity.ok(Map.of("url", newFileName));
+            String safeFileName = com.example.ningjingspa.security.UploadValidator.saveValidatedImage(file, localUploadDir);
+            return ResponseEntity.ok(Map.of("url", safeFileName));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         } catch (IOException e) {
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "文件上传失败"));
+                    .body(Map.of("error", "圖片上傳失敗"));
         }
     }
 }

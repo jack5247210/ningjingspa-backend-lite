@@ -102,34 +102,15 @@ public class ArticleController {
         try {
             List<String> fileNames = new ArrayList<>();
             for (MultipartFile file : files) {
-                String contentType = file.getContentType();
-                if (contentType == null || !contentType.startsWith("image/")) {
-                    return ResponseEntity.badRequest().body(Map.of("error", "只允许上传图片文件"));
-                }
-
-                String originalFilename = file.getOriginalFilename();
-                String extension = "";
-                if (originalFilename != null && originalFilename.contains(".")) {
-                    extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-                }
-                String newFileName = originalFilename;  // 直接使用原始文件名
-
-                Path uploadPath = Paths.get(localUploadDir);
-                if (!Files.exists(uploadPath)) {
-                    Files.createDirectories(uploadPath);
-                }
-                Path filePath = uploadPath.resolve(newFileName);
-                Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-
-                fileNames.add(newFileName);
+                String safeFileName = com.example.ningjingspa.security.UploadValidator.saveValidatedImage(file, localUploadDir);
+                fileNames.add(safeFileName);
             }
-
-            // 返回逗号分隔的文件名列表
             return ResponseEntity.ok(Map.of("urls", fileNames));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         } catch (IOException e) {
-            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "文件上传失败"));
+                    .body(Map.of("error", "圖片上傳失敗"));
         }
     }
 }

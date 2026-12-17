@@ -9,6 +9,9 @@ public class ProductReq {
     private int duration; // 療程分鐘數
     private int price;
     private String productImg; // 如果是透過圖片上傳，這可以放存檔後的路徑
+    private String suitableFor;
+    private String ingredients;
+    private String precautions;
 	public Integer getProductId() {
 		return productId;
 	}
@@ -51,6 +54,24 @@ public class ProductReq {
 	}
 	public void setProductImg(String productImg) {
 		this.productImg = productImg;
+	}
+	public String getSuitableFor() {
+		return suitableFor;
+	}
+	public void setSuitableFor(String suitableFor) {
+		this.suitableFor = suitableFor;
+	}
+	public String getIngredients() {
+		return ingredients;
+	}
+	public void setIngredients(String ingredients) {
+		this.ingredients = ingredients;
+	}
+	public String getPrecautions() {
+		return precautions;
+	}
+	public void setPrecautions(String precautions) {
+		this.precautions = precautions;
 	}
 	
     

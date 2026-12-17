@@ -36,6 +36,15 @@ public class Product {
 	@Column(name = "is_visible")
     private Boolean isVisible = true; // 預設可見
 
+	@Column(name = "suitable_for", columnDefinition = "TEXT")
+	private String suitableFor;
+
+	@Column(name = "ingredients", columnDefinition = "TEXT")
+	private String ingredients;
+
+	@Column(name = "precautions", columnDefinition = "TEXT")
+	private String precautions;
+
 	public int getProductId() {
 		return productId;
 	}
@@ -98,5 +107,29 @@ public class Product {
 
 	public void setIntroduce(String introduce) {
 		this.introduce = introduce;
+	}
+
+	public String getSuitableFor() {
+		return suitableFor;
+	}
+
+	public void setSuitableFor(String suitableFor) {
+		this.suitableFor = suitableFor;
+	}
+
+	public String getIngredients() {
+		return ingredients;
+	}
+
+	public void setIngredients(String ingredients) {
+		this.ingredients = ingredients;
+	}
+
+	public String getPrecautions() {
+		return precautions;
+	}
+
+	public void setPrecautions(String precautions) {
+		this.precautions = precautions;
 	}
 }
