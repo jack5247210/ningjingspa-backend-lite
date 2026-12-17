@@ -44,6 +44,15 @@ public class User {
 
 	@Column(name = "reset_token_expiry")
 	private LocalDateTime resetTokenExpiry;
+
+	@Column(name = "privacy_consent_at")
+	private LocalDateTime privacyConsentAt;
+
+	@Column(name = "consent_version", length = 32)
+	private String consentVersion;
+
+	@Column(name = "marketing_consent")
+	private Boolean marketingConsent = false;
 	
 	public int getUserId() {
 		return userId;
@@ -123,6 +132,30 @@ public class User {
 
 	public void setResetTokenExpiry(LocalDateTime resetTokenExpiry) {
 		this.resetTokenExpiry = resetTokenExpiry;
+	}
+
+	public LocalDateTime getPrivacyConsentAt() {
+		return privacyConsentAt;
+	}
+
+	public void setPrivacyConsentAt(LocalDateTime privacyConsentAt) {
+		this.privacyConsentAt = privacyConsentAt;
+	}
+
+	public String getConsentVersion() {
+		return consentVersion;
+	}
+
+	public void setConsentVersion(String consentVersion) {
+		this.consentVersion = consentVersion;
+	}
+
+	public Boolean getMarketingConsent() {
+		return marketingConsent;
+	}
+
+	public void setMarketingConsent(Boolean marketingConsent) {
+		this.marketingConsent = marketingConsent;
 	}
 
 	

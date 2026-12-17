@@ -10,6 +10,12 @@ public class RegisterReq {
 	
 	private int age;
 
+	private Boolean privacyConsent;
+
+	private Boolean marketingConsent;
+
+	private String consentVersion;
+
 	
 
 	public String getEmail() {
@@ -42,6 +48,30 @@ public class RegisterReq {
 
 	public void setAge(int age) {
 		this.age = age;
+	}
+
+	public Boolean getPrivacyConsent() {
+		return privacyConsent;
+	}
+
+	public void setPrivacyConsent(Boolean privacyConsent) {
+		this.privacyConsent = privacyConsent;
+	}
+
+	public Boolean getMarketingConsent() {
+		return marketingConsent;
+	}
+
+	public void setMarketingConsent(Boolean marketingConsent) {
+		this.marketingConsent = marketingConsent;
+	}
+
+	public String getConsentVersion() {
+		return consentVersion;
+	}
+
+	public void setConsentVersion(String consentVersion) {
+		this.consentVersion = consentVersion;
 	}
 
 	public RegisterReq() {

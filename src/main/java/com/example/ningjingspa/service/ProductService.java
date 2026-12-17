@@ -21,6 +21,9 @@ public class ProductService {
         product.setDuration(req.getDuration());
         product.setPrice(req.getPrice());
         product.setProductImg(req.getProductImg());
+        product.setSuitableFor(req.getSuitableFor());
+        product.setIngredients(req.getIngredients());
+        product.setPrecautions(req.getPrecautions());
         product.setIsVisible(true);
         return productDao.save(product);
     }
@@ -34,6 +37,9 @@ public class ProductService {
         if (req.getDuration() > 0) existing.setDuration(req.getDuration());
         if (req.getPrice() > 0) existing.setPrice(req.getPrice());
         if (req.getProductImg() != null) existing.setProductImg(req.getProductImg());
+        if (req.getSuitableFor() != null) existing.setSuitableFor(req.getSuitableFor());
+        if (req.getIngredients() != null) existing.setIngredients(req.getIngredients());
+        if (req.getPrecautions() != null) existing.setPrecautions(req.getPrecautions());
         return productDao.save(existing);
     }
 

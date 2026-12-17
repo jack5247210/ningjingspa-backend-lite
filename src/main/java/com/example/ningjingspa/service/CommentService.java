@@ -30,7 +30,6 @@ public class CommentService {
     private UserDao userdao;  // 需要注入 UserDao
 
     public CommentRes addComment(CommentReq req) {
-    	System.out.println("收到留言請求: articleId=" + req.getArticleId() + ", userId=" + req.getUserId() + ", content=" + req.getContent());
         Article article = articledao.findById(req.getArticleId())
                 .orElseThrow(() -> new RuntimeException("文章不存在"));
 
